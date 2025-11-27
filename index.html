@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BIENVENIDO</title>
+</head>
+
+<style>
+    body {
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif;
+            background-image: url("math.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin:0;
+    }
+    .calculadora {
+        width: 200;
+        margin: 0, auto;
+        padding: 10px;
+        border: 1px solid white;
+        margin: 0 auto;
+    }
+
+    input[type="button"]{
+        width: 40px;
+        height: 40 px;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    input[type="text"]{
+        width: 30%;
+        height: 40 px;
+        font-size: 18 px;
+        text-align: right;
+        margin-bottom: 10px;
+}
+</style>
+
+<body>
+   <h1>Mi calculadora</h1>
+   <div class="calculadora">
+    <h5>calculadore de Jean carlo</h5>
+    <input type="text" id="pantalla" readonly>
+    <div class="fila-botones">
+        <input type="button" value="1" onclick="Agregar ('1')">
+        <input type="button" value="2" onclick="Agregar ('2')">
+        <input type="button" value="3" onclick="Agregar ('3')">
+        <input type="button" value="+" onclick="Agregar ('+')">
+     <div class="fila-botones">
+        <input type="button" value="4" onclick="Agregar ('4')">
+        <input type="button" value="5" onclick="Agregar ('5')">
+        <input type="button" value="6" onclick="Agregar ('6')">
+        <input type="button" value="-" onclick="Agregar ('-')">
+        </div>
+     <div class="fila-botones">
+        <input type="button" value="7" onclick="Agregar ('7')">
+        <input type="button" value="8" onclick="Agregar ('8')">
+        <input type="button" value="9" onclick="Agregar ('9')">
+        <input type="button" value="*" onclick="Agregar ('*')">
+        </div>   
+       <div class="fila-botones"> 
+        <input type="button" value="0" onclick="Agregar ('0')">
+        <input type="button" value="." onclick="Agregar ('.')">
+        <input type="button" value="C" onclick="limpiar('')">
+        <input type="button" value="/" onclick="Agregar ('/')">
+         </div>  
+         <div class="fila-botones">
+           <input type="button" value="=" onclick="Calcular ()">  
+         </div>
+    </div>
+   </div>
+
+   <script>
+      function Agregar(value){
+        document.getElementById("pantalla").value+=value;
+      }
+      function Calcular(value){
+        try{
+           const restul = eval(document.getElementById("pantalla").value);
+           document.getElementById("pantalla").value = restul;
+        }catch(error){
+            document.getElementById("pantalla").value = "Error";
+        }
+      }
+      function limpiar(value){
+        document.getElementById("pantalla").value='';
+      }
+   </script>
+   
+</body>
+</html>
